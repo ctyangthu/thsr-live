@@ -1,25 +1,29 @@
 """Parse a THSR special-period timetable PDF (e.g. 2026選舉疏運時刻表) into JSON.
 
-    python3 tools/parse_special.py <pdf> <year> <out.json>
+    python3 tools/parse_special.py <pdf> <out.json>
 
 These PDFs list one table per page: train no, operating dates (blank = every day
 of the period), then 12 station columns. Cells are assigned to columns by x position.
 Times "HH:MM", "-" = passes without stopping, empty = outside the train's route.
+The period comes from the 適用期間 line and may cross a new year (2026/12/31~2027/1/4):
+an M/D earlier in the year than the period's first day belongs to the next year.
 """
 import sys, re, json, datetime, pdfplumber
 
 EN = ["Nangang","Taipei","Banqiao","Taoyuan","Hsinchu","Miaoli","Taichung","Changhua","Yunlin","Chiayi","Tainan","Zuoying"]
 
 
-def expand_dates(text, year, period):
+def expand_dates(text, start, period):
     """'11/27~11/28, 11/30' -> ['2026-11-27','2026-11-28','2026-11-30']; '' -> whole period."""
     if not text.strip():
         return list(period)
+    def md(s):
+        mo, d = map(int, s.split("/"))
+        return datetime.date(start.year + (mo < start.month), mo, d)
     out = []
     for part in re.split(r"[,，]\s*", text.strip().rstrip(",")):
         a, _, b = part.partition("~")
-        d0 = datetime.date(year, *map(int, a.split("/")))
-        d1 = datetime.date(year, *map(int, b.split("/"))) if b else d0
+        d0 = md(a); d1 = md(b) if b else d0
         while d0 <= d1:
             out.append(d0.isoformat()); d0 += datetime.timedelta(days=1)
     bad = [d for d in out if d not in period]
@@ -28,12 +32,12 @@ def expand_dates(text, year, period):
     return out
 
 
-def main(pdf_path, year, out_path):
+def main(pdf_path, out_path):
     pdf = pdfplumber.open(pdf_path)
     first = pdf.pages[0].extract_text()
-    m = re.search(r"(\d{4})/(\d{1,2})/(\d{1,2})~(\d{4})/(\d{1,2})/(\d{1,2})", first)
-    d0 = datetime.date(int(m[1]), int(m[2]), int(m[3])); d1 = datetime.date(int(m[4]), int(m[5]), int(m[6]))
-    period = []
+    m = re.search(r"(\d{4})/(\d{1,2})/(\d{1,2})\s*~\s*(\d{4})/(\d{1,2})/(\d{1,2})", first)
+    start = datetime.date(int(m[1]), int(m[2]), int(m[3])); d1 = datetime.date(int(m[4]), int(m[5]), int(m[6]))
+    period, d0 = [], start
     while d0 <= d1:
         period.append(d0.isoformat()); d0 += datetime.timedelta(days=1)
     trains = []
@@ -62,7 +66,7 @@ def main(pdf_path, year, out_path):
                 elif w["text"] in ("-", "─", "—"): times[i] = "─"
                 else: raise ValueError(f"unexpected cell: {t['text']} {w['text']!r}")
             if direction == "N": times = times[::-1]   # store north -> south like the regular data
-            trains.append({"no": t["text"], "dir": direction, "dates": expand_dates(days, year, period), "t": times})
+            trains.append({"no": t["text"], "dir": direction, "dates": expand_dates(days, start, period), "t": times})
     out = {"from": period[0], "to": period[-1], "trains": trains}
     json.dump(out, open(out_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"{len(trains)} trains, period {period[0]}..{period[-1]}", file=sys.stderr)
@@ -72,4 +76,4 @@ def main(pdf_path, year, out_path):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], int(sys.argv[2]), sys.argv[3])
+    main(sys.argv[1], sys.argv[-1])   # older calls passed a year in between; the PDF's period decides it now

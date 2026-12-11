@@ -17,5 +17,23 @@
     "addedStopsNote": "本班次 11/27 新增停靠站"
    }
   ]
+ },
+ {
+  "id": "constitution-2026",
+  "name": "2026 行憲紀念日疏運",
+  "timetable": "special-2026-constitution.json",
+  "links": [
+   {"label": "疏運時刻表", "url": "https://www.thsrc.com.tw/ArticleContent/a3b630bb-1066-4352-a1ef-58c7b4e8ef7c"},
+   {"label": "加開 82 班公告", "url": "https://www.thsrc.com.tw/ArticleContent/3718914f-4186-4eee-97ea-5fb4d0fae3e9"}
+  ]
+ },
+ {
+  "id": "newyear-2027",
+  "name": "2027 元旦疏運",
+  "timetable": "special-2027-newyear.json",
+  "links": [
+   {"label": "疏運時刻表", "url": "https://www.thsrc.com.tw/ArticleContent/a3b630bb-1066-4352-a1ef-58c7b4e8ef7c"},
+   {"label": "加開 74 班公告", "url": "https://www.thsrc.com.tw/ArticleContent/d9b22221-fd56-4d66-b05d-0d22e5b6b53c"}
+  ]
  }
 ]

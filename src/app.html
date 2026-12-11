@@ -169,7 +169,8 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax
 .wk-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 .note{margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}
 .note b{color:var(--ink);font-weight:500}
-.sp{margin-top:12px;padding-top:10px;border-top:1px solid var(--rule)}
+.sp{margin-top:12px;padding-top:10px;border-top:1px solid var(--rule);display:grid;gap:7px}
+.sp .spdays+.sp-head{margin-top:6px}
 .sp-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 10px;font-size:12.5px;margin-bottom:7px}
 .sp-head a{color:var(--muted);font-size:12px}
 .spdays{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
@@ -439,7 +440,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax
       </section>
 
       <p class="foot">
-        資料來源：台灣高鐵〈2026/2/2 起適用時刻表〉、〈2026 選舉疏運時刻表〉（11/27–11/30）與〈11/27 紅眼班次〉公告（<a href="https://www.thsrc.com.tw/ArticleContent/a3b630bb-1066-4352-a1ef-58c7b4e8ef7c" target="_blank" rel="noopener">thsrc.com.tw</a>）。列車位置依時刻表推算（停站 1 分鐘、加減速估算），不含誤點等即時資訊；其他國定假日與連假的疏運時刻表未納入。
+        資料來源：台灣高鐵〈2026/2/2 起適用時刻表〉、各期疏運時刻表（2026 選舉 11/27–11/30、行憲紀念日 12/24–12/28、2027 元旦 12/31–1/4）與〈11/27 紅眼班次〉公告（<a href="https://www.thsrc.com.tw/ArticleContent/a3b630bb-1066-4352-a1ef-58c7b4e8ef7c" target="_blank" rel="noopener">thsrc.com.tw</a>）。列車位置依時刻表推算（停站 1 分鐘、加減速估算），不含誤點等即時資訊；其他國定假日與連假的疏運時刻表未納入。
       </p>
     </aside>
   </main>
@@ -606,7 +607,7 @@ function syncLive(){
   // service day runs until 03:00 so trains past midnight stay on the previous day's timetable
   const late=n.h<3, today=`${n.y}-${String(n.mo).padStart(2,'0')}-${String(n.d).padStart(2,'0')}`;
   const date=late?isoAdd(today,-1):today, day=wdOf(date), min=n.sec/60+(late?1440:0);
-  state.min=min; state.liveDate=n; state.late=late;
+  state.min=min; state.liveDate=n; state.late=late; state.today=date;
   if (day!==state.day || date!==state.date){ state.day=day; state.date=date; onDayChange(); }
 }
 function enterSim(play=true){
@@ -797,9 +798,11 @@ function renderSummary(){
       +(tagged.length?`另含 <b>${tagged.length}</b> 班深夜${tagged[0].tag}班次（${tagged.filter(t=>t.dir==='S').length} 南下、${tagged.filter(t=>t.dir==='N').length} 北上），最晚 ${fmt(Math.max(...tagged.map(t=>t.last)))} 抵達。`:'');
   } else
     $('sumNote').innerHTML=`每日固定行駛 <b>${DAILY_N}</b> 班；週${DAY[d]}另有 <b>${extra}</b> 班僅於指定星期行駛的車次。班次最多為週${DAY[peak[0][1]]}（${peak[0][0]} 班）與週${DAY[peak[1][1]]}（${peak[1][0]} 班），最少為週${lowDays.split('').join('、')}（各 ${low} 班）。`;
-  $('spBox').hidden=!SPECIAL.length;
-  $('spBox').innerHTML=SPECIAL.map(p=>`<div class="sp-head"><b>特別班表 · ${p.name}</b><span>${p.links.map(l=>`<a href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join(' · ')}</span></div>
-    <div class="spdays">${periodDates(p).map(s=>{ const n=p.trains.filter(t=>t.dates.includes(s)).length;
+  // list the special periods still to come (and the one being viewed); past ones stay reachable by date
+  const shown=SPECIAL.filter(p=>p.to>=(state.today||'') || CUR.period===p);
+  $('spBox').hidden=!shown.length;
+  $('spBox').innerHTML=shown.map(p=>`<div class="sp-head"><b>特別班表 · ${p.name}</b><span>${p.links.map(l=>`<a href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join(' · ')}</span></div>
+    <div class="spdays" style="grid-template-columns:repeat(${Math.min(periodDates(p).length,5)},minmax(0,1fr))">${periodDates(p).map(s=>{ const n=p.trains.filter(t=>t.dates.includes(s)).length;
       return `<button data-date="${s}" aria-pressed="${state.date===s}" title="${md(s)}（${DAY[wdOf(s)]}）${p.name} ${n} 班"><b>${md(s)}</b><span>${DAY[wdOf(s)]} · ${n} 班</span></button>`; }).join('')}</div>`).join('');
   $('spBox').querySelectorAll('button[data-date]').forEach(b=>b.onclick=()=>setDay(wdOf(b.dataset.date),b.dataset.date));
 }
