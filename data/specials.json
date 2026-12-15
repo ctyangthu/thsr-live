@@ -1,11 +1,56 @@
 [
  {
+  "id": "weekend-2026",
+  "mode": "add",
+  "name": "2026 年底週末增班",
+  "timetable": "special-2026-weekend.json",
+  "tag": "增班",
+  "note": "11/6–12/20 週末短期增班（依 11/5 公告更新的附表）",
+  "url": "https://www.thsrc.com.tw/ArticleContent/eede9f9f-f46a-4235-8120-02676587ed79",
+  "links": [
+   {
+    "label": "週末增班公告",
+    "url": "https://www.thsrc.com.tw/ArticleContent/eede9f9f-f46a-4235-8120-02676587ed79"
+   },
+   {
+    "label": "取消 1331、1324 公告",
+    "url": "https://www.thsrc.com.tw/ArticleContent/f896f0fd-d5f7-4e5a-acf9-c2994614b777"
+   }
+  ],
+  "extras": [
+   {
+    "file": "special-2026-12-18-extra.json",
+    "url": "https://www.thsrc.com.tw/ArticleContent/a3b630bb-1066-4352-a1ef-58c7b4e8ef7c",
+    "linkLabel": "高鐵時刻查詢",
+    "tag": "增班",
+    "note": "12/18 加開，高鐵官網時刻查詢可查到並訂位，未列於週末增班附表"
+   },
+   {
+    "file": "special-2026-weekend-1575.json",
+    "replaces": true,
+    "url": "https://www.thsrc.com.tw/ArticleContent/789c40a1-2dbd-4655-b47f-89de4037716b",
+    "linkLabel": "8/12 公告",
+    "tag": "增班",
+    "note": "12/18、12/20 依高鐵官網時刻查詢：22:30 自南港發車，停靠台北、桃園、新竹、台中，與 8/12 公告的週五、週日 1575 相同；週末增班附表則列 23:00 發車、每站停靠"
+   }
+  ],
+  "trainNotes": {
+   "1575": "增班附表列 23:00 自南港發車、每站停靠；8/12 公告的週五、週日 1575 與 12/18、12/20 官網時刻查詢則為 22:30 發車、停靠台北、桃園、新竹、台中，本系統 12/18、12/20 依官網查詢，其餘日期依附表"
+  }
+ },
+ {
   "id": "election-2026",
   "name": "2026 選舉疏運",
   "timetable": "special-2026-election.json",
   "links": [
-   {"label": "疏運時刻表", "url": "https://www.thsrc.com.tw/ArticleContent/a3b630bb-1066-4352-a1ef-58c7b4e8ef7c"},
-   {"label": "11/27 紅眼班次公告", "url": "https://www.thsrc.com.tw/ArticleContent/25425adb-288e-4a11-95ea-71e45184c4be"}
+   {
+    "label": "疏運時刻表",
+    "url": "https://www.thsrc.com.tw/ArticleContent/a3b630bb-1066-4352-a1ef-58c7b4e8ef7c"
+   },
+   {
+    "label": "11/27 紅眼班次公告",
+    "url": "https://www.thsrc.com.tw/ArticleContent/25425adb-288e-4a11-95ea-71e45184c4be"
+   }
   ],
   "extras": [
    {
@@ -13,7 +58,10 @@
     "url": "https://www.thsrc.com.tw/ArticleContent/25425adb-288e-4a11-95ea-71e45184c4be",
     "tag": "紅眼",
     "note": "11/27 深夜紅眼班次，標準車廂對號座全面 77 折",
-    "addedStops": ["1577", "1579"],
+    "addedStops": [
+     "1577",
+     "1579"
+    ],
     "addedStopsNote": "本班次 11/27 新增停靠站"
    }
   ]
@@ -23,8 +71,14 @@
   "name": "2026 行憲紀念日疏運",
   "timetable": "special-2026-constitution.json",
   "links": [
-   {"label": "疏運時刻表", "url": "https://www.thsrc.com.tw/ArticleContent/a3b630bb-1066-4352-a1ef-58c7b4e8ef7c"},
-   {"label": "加開 82 班公告", "url": "https://www.thsrc.com.tw/ArticleContent/3718914f-4186-4eee-97ea-5fb4d0fae3e9"}
+   {
+    "label": "疏運時刻表",
+    "url": "https://www.thsrc.com.tw/ArticleContent/a3b630bb-1066-4352-a1ef-58c7b4e8ef7c"
+   },
+   {
+    "label": "加開 82 班公告",
+    "url": "https://www.thsrc.com.tw/ArticleContent/3718914f-4186-4eee-97ea-5fb4d0fae3e9"
+   }
   ]
  },
  {
@@ -32,8 +86,14 @@
   "name": "2027 元旦疏運",
   "timetable": "special-2027-newyear.json",
   "links": [
-   {"label": "疏運時刻表", "url": "https://www.thsrc.com.tw/ArticleContent/a3b630bb-1066-4352-a1ef-58c7b4e8ef7c"},
-   {"label": "加開 74 班公告", "url": "https://www.thsrc.com.tw/ArticleContent/d9b22221-fd56-4d66-b05d-0d22e5b6b53c"}
+   {
+    "label": "疏運時刻表",
+    "url": "https://www.thsrc.com.tw/ArticleContent/a3b630bb-1066-4352-a1ef-58c7b4e8ef7c"
+   },
+   {
+    "label": "加開 74 班公告",
+    "url": "https://www.thsrc.com.tw/ArticleContent/d9b22221-fd56-4d66-b05d-0d22e5b6b53c"
+   }
   ]
  }
 ]
