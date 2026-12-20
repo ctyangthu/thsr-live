@@ -46,6 +46,34 @@
   }
  },
  {
+  "id": "weekend-2027",
+  "mode": "add",
+  "name": "2027 年初週末增班",
+  "timetable": "special-2027-weekend.json",
+  "tag": "增班",
+  "note": "1–3 月指定週五、週日夜間增開；遇疏運期依疏運期計畫",
+  "url": "https://www.thsrc.com.tw/ArticleContent/fa49536b-379b-4bc9-b0bb-44f81806017a",
+  "links": [
+   {
+    "label": "週五、週日 1575 公告",
+    "url": "https://www.thsrc.com.tw/ArticleContent/fa49536b-379b-4bc9-b0bb-44f81806017a"
+   },
+   {
+    "label": "週六再增 3 班公告",
+    "url": "https://www.thsrc.com.tw/ArticleContent/e1bba232-34f1-4448-afce-4bf9499ad780"
+   }
+  ],
+  "extras": [
+   {
+    "file": "special-2027-saturday.json",
+    "url": "https://www.thsrc.com.tw/ArticleContent/e1bba232-34f1-4448-afce-4bf9499ad780",
+    "linkLabel": "12/16 公告",
+    "tag": "增班",
+    "note": "春節假期前（至 1/30）週六加開的南港—台中半程車；公告另列 1/16，但 12/20 高鐵官網時刻查詢當天查無此班，故未收錄"
+   }
+  ]
+ },
+ {
   "id": "election-2026",
   "name": "2026 選舉疏運",
   "timetable": "special-2026-election.json",
